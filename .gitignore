@@ -1,0 +1,12 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.cb
+*.cb2
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# compiled documents (Overleaf compiles them itself)
+/mfc_*.pdf

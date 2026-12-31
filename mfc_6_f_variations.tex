@@ -1,0 +1,374 @@
+\documentclass[10pt]{article}
+\input{mfc_preamble}
+\input{mfc_draft}   % temporary: draft marking
+
+\mfgsubtitle{Variants of the Functional}
+
+% First-level sections start on a new page (this document only)
+\AddToHook{cmd/section/before}{\clearpage}
+
+% Names of the variants of the functional (change them here only)
+\newcommand{\Fu}{\mathcal{F}^{\cup}}
+\newcommand{\Fe}{\mathcal{F}^{\mathrm{e}}}
+\newcommand{\Fue}{\mathcal{F}^{\cup\mathrm{e}}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\begin{inprogress}
+To be written.
+\end{inprogress}
+\end{abstract}
+
+\section{Conventions}
+
+\begin{indraft}
+The constructions, the functional~$\mathcal{F}$ and its radial areas
+$\mathcal{A}_X(\lambda)$ are those of Document~0; hypothesis~(H) and
+property~(P) are those of Document~4. We take $O$ as the origin. For a
+vertex~$X$, we write $Y$ and~$Z$ for the two other vertices and
+\[
+C_X(\lambda)=K_X(\lambda)\setminus K_X(1)
+\]
+for the crown at~$X$. The \emph{exclusive zone} of~$X$ is the part of this
+crown that belongs to it alone,
+$C_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$.
+
+The variants studied here differ from~$\mathcal{F}$ only by their
+denominator, according to two independent choices: one denominator per
+vertex or a single denominator, the whole crown or only its exclusive zone.
+\begin{center}
+\begin{tabular}{lcc}
+ & whole crown & exclusive zone\\\hline
+one denominator per vertex & $\mathcal{F}$ & $\Fe$\\
+a single denominator & $\Fu$ & $\Fue$
+\end{tabular}
+\end{center}
+For the circular construction, the three crowns coincide: the
+functional~$\Fu$ equals~$\mathcal{S}$, and the exclusive zones are empty, so
+that $\Fe$ and~$\Fue$ are not defined.
+\end{indraft}
+
+\section{Variant with a single denominator}
+
+\subsection{Symmetry and common disc}
+
+\begin{indraft}
+\begin{proposition}
+For every construction satisfying~(H), each symbolic shape $K_X^\infty$ is
+symmetric with respect to~$O$, and there exists $r>0$ such that
+$O+rD\subset K_A^\infty\cap K_B^\infty\cap K_C^\infty$, where $D$ is the closed
+unit disc.
+\end{proposition}
+
+\begin{proof}
+Take $O$ as origin. The centre of symmetry $X_0$ of $K_X(\lambda)$ does not
+depend on~$\lambda$ (Document~0, Section~1), so $K_X(\lambda)/\lambda$ is
+symmetric with respect to~$X_0/\lambda$. Let $x\in K_X^\infty$. Since the
+distance from~$x$ to $K_X(\lambda)/\lambda$ is at most
+$d_H\bigl(K_X(\lambda)/\lambda,K_X^\infty\bigr)$, which tends to~$0$ by~(H),
+there are points $x_\lambda\in K_X(\lambda)/\lambda$ tending to~$x$. Their
+symmetric points $2X_0/\lambda-x_\lambda$ belong to $K_X(\lambda)/\lambda$ and
+tend to~$-x$, so $-x\in K_X^\infty$, which is closed. Hence $K_X^\infty$ is
+symmetric with respect to~$O$.
+
+By~(H), $K_X^\infty$ has an interior point~$p$: there exists $r_X>0$ such that
+$p+r_XD\subset K_X^\infty$, hence, by symmetry, $-p+r_XD\subset K_X^\infty$.
+For $b\in D$, the point $r_Xb=\tfrac12(p+r_Xb)+\tfrac12(-p+r_Xb)$ belongs to
+$K_X^\infty$ by convexity; so $r_XD\subset K_X^\infty$. We conclude with
+$r=\min(r_A,r_B,r_C)$.
+\end{proof}
+\end{indraft}
+
+\subsection{Area of the union of the annuli}
+
+\begin{indraft}
+\begin{proposition}
+For every construction satisfying~(H), as $\lambda\to+\infty$,
+\[
+\operatorname{Area}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)
+=\lambda^2\Bigl(\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)+o(1)\Bigr),
+\]
+the union being taken over the three vertices, and
+$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)\ge\pi r^2>0$, with the $r$ of
+Subsection~2.1.
+\end{proposition}
+
+\begin{proof}
+Take $O$ as origin and write $L_X=K_X(\lambda)/\lambda$ and
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. The proof of the lemma of Document~4, Section~1 establishes
+the following: if a compact convex set~$K$ contains $c+rD$ and $L$ is a compact
+convex set with $d_H(K,L)\le\varepsilon<r$, then, with $t=\varepsilon/r$,
+\[
+c+(1-t)(K-c)\subset L\subset c+(1+t)(K-c).
+\]
+We apply it with $c=O$ and $K=K_X^\infty$, which contains~$rD$
+(Subsection~2.1), for the three vertices at once. Let
+$\varepsilon_\lambda=\max_X d_H(L_X,K_X^\infty)$, which tends to~$0$ by~(H),
+and $t_\lambda=\varepsilon_\lambda/r$. For $\lambda$ large enough,
+$(1-t_\lambda)K_X^\infty\subset L_X\subset(1+t_\lambda)K_X^\infty$ for each
+vertex~$X$; since the ratio is the same for the three vertices,
+$(1-t_\lambda)U^\infty\subset\bigcup_X L_X\subset(1+t_\lambda)U^\infty$. Since a
+homothety of ratio~$s$ multiplies areas by~$s^2$,
+\[
+(1-t_\lambda)^2\operatorname{Area}(U^\infty)\le\operatorname{Area}\Bigl(\bigcup_X L_X\Bigr)
+\le(1+t_\lambda)^2\operatorname{Area}(U^\infty),
+\]
+so $\operatorname{Area}\bigl(\bigcup_X L_X\bigr)\to\operatorname{Area}(U^\infty)$.
+Since $\bigcup_X K_X(\lambda)$ is the image of $\bigcup_X L_X$ under the
+homothety of centre~$O$ and ratio~$\lambda$,
+$\operatorname{Area}\bigl(\bigcup_X K_X(\lambda)\bigr)=\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)$.
+Finally
+\[
+\bigcup_X K_X(\lambda)\setminus\bigcup_X K_X(1)\subset\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\subset\bigcup_X K_X(\lambda),
+\]
+and $\bigcup_X K_X(1)$ does not depend on~$\lambda$: the areas of the three
+sets differ by at most $\operatorname{Area}\bigl(\bigcup_X K_X(1)\bigr)$, which
+gives the result. The lower bound comes from $rD\subset U^\infty$.
+\end{proof}
+\end{indraft}
+
+\subsection{The functional \texorpdfstring{$\Fu$}{F∪}}
+
+\begin{indraft}
+We consider the functional with a single denominator
+\[
+\Fu(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Area}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)},
+\]
+where the radial areas are those of~$\mathcal{F}$, with
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$. In the
+denominator, a part of the plane common to several annuli is counted only once.
+For the circular construction, the three annuli coincide and have area
+$\pi(\lambda^2-1)$, so $\Fu=\mathcal{S}$.
+
+\begin{proposition}
+For every construction satisfying~(H) and every triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\Fu(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)},
+\qquad
+\frac{\Fu}{\mathcal{S}}\longrightarrow
+\frac{\pi}{\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
+\]
+In particular, property~(P), with $\Fu$ in place of~$\mathcal{F}$,
+holds with the constant~$\rho$ if and only if
+$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ for every triangle.
+\end{proposition}
+
+\begin{proof}
+The numerator equals $\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$. By
+Subsection~2.2, the denominator equals
+$\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)$, with
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ and $\operatorname{Area}(U^\infty)>0$. Hence
+\[
+\lambda\,\Fu=\frac{\lambda(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)}
+{2\lambda^2\bigl(\operatorname{Area}(U^\infty)+o(1)\bigr)}
+\longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Area}(U^\infty)} .
+\]
+By Document~2,
+$\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, which is
+positive, since the three sines cannot vanish together for a triangle. Hence
+$\Fu/\mathcal{S}=\lambda\Fu/\lambda\mathcal{S}$ tends to
+$\pi/\operatorname{Area}(U^\infty)$, and (P) for~$\Fu$ means that this
+limit equals~$\rho$ for every triangle.
+\end{proof}
+\end{indraft}
+
+\section{Exclusive zones of the elliptic construction}
+
+\begin{indraft}
+Throughout this section, the construction is the elliptic construction
+(Document~0): $K_X(\lambda)$ is the filled ellipse with foci $Y$ and~$Z$
+whose boundary passes through $X'=\lambda X$. We take $O$ as the origin, so
+that $\lvert A\rvert=\lvert B\rvert=\lvert C\rvert=1$, and we write
+$H=A+B+C$, which is the orthocentre of the triangle. For a unit vector~$e$,
+we set
+\[
+m_X(e)=\langle e+H,X\rangle .
+\]
+
+\subsection{Expansion of the boundary}
+
+\begin{lemma}
+As $\lambda\to+\infty$, the shape $K_X(\lambda)$ contains~$O$ and, for
+every unit vector~$e$, the half-line from~$O$ with direction~$e$ meets its
+boundary at a single point, at distance
+\[
+r_X(e)=\lambda+\tfrac12\bigl(1+\langle e,H\rangle\bigr)-\tfrac12\,m_X(e)+O(1/\lambda),
+\]
+the $O(1/\lambda)$ being uniform in~$e$.
+\end{lemma}
+
+\begin{proof}
+We treat $X=A$; the other vertices follow by circular permutation. By
+definition,
+$K_A(\lambda)=\{P:\lvert P-B\rvert+\lvert P-C\rvert\le\varphi(\lambda)\}$ with
+$\varphi(\lambda)=\lvert\lambda A-B\rvert+\lvert\lambda A-C\rvert$. For
+$r>0$, the function $g(r)=\lvert re-B\rvert+\lvert re-C\rvert$ is convex,
+equals $2$ at $r=0$ and tends to $+\infty$; since $\varphi(\lambda)>2$ for
+$\lambda>1$, the equation $g(r)=\varphi(\lambda)$ has a single solution
+$r_A(e)>0$, and $O\in K_A(\lambda)$. For a unit vector~$u$,
+$\lvert re-u\rvert=\sqrt{r^2-2r\langle e,u\rangle+1}=r-\langle e,u\rangle+O(1/r)$,
+uniformly in~$e$ and~$u$. Hence
+\[
+g(r)=2r-\langle e,B+C\rangle+O(1/r),\qquad
+\varphi(\lambda)=2\lambda-\langle A,B+C\rangle+O(1/\lambda),
+\]
+and $r_A(e)=\lambda+\tfrac12\langle e-A,B+C\rangle+O(1/\lambda)$. With
+$B+C=H-A$ and $\lvert A\rvert=1$,
+$\langle e-A,H-A\rangle=1+\langle e,H\rangle-\langle e+H,A\rangle$, which
+gives the formula.
+\end{proof}
+
+The three boundaries thus differ only by the bounded term
+$-\tfrac12\,m_X(e)$: in the direction~$e$, the largest shape is that of the
+vertex that makes $m_X(e)$ smallest. For $\lambda$ large enough, each
+$K_X(1)$ is contained in $K_Y(\lambda)$, so the exclusive zone of~$X$ is
+$K_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$. In polar
+coordinates, a point $\rho e$ belongs to $K_X(\lambda)$ if and only if
+$\rho\le r_X(e)$. We write
+$m_{(1)}(\theta)\le m_{(2)}(\theta)\le m_{(3)}(\theta)$ for the three values
+$m_A$, $m_B$, $m_C$ in increasing order, for
+$e=e_\theta=(\cos\theta,\sin\theta)$.
+
+\subsection{Single denominator: the functional \texorpdfstring{$\Fue$}{F∪e}}
+
+We consider
+\[
+\Fue(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Area}\Bigl(\bigcup_X\bigl(C_X(\lambda)\setminus(K_Y(\lambda)\cup K_Z(\lambda))\bigr)\Bigr)} .
+\]
+
+\begin{proposition}
+For every triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\Fue(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2D(T)},
+\qquad
+D(T)=\frac12\int_0^{2\pi}\bigl(m_{(2)}(\theta)-m_{(1)}(\theta)\bigr)\,d\theta>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Along the half-line with direction~$e_\theta$, the points that belong to
+only one of the three shapes are those whose distance lies between the
+second and the first of the three radii $r_X(e_\theta)$. By the lemma, the
+gap between these two radii equals
+$\tfrac12\bigl(m_{(2)}-m_{(1)}\bigr)+O(1/\lambda)$, and their half-sum
+$\lambda+O(1)$. The area of the denominator is therefore
+\[
+\frac12\int_0^{2\pi}\bigl(r_{(1)}^2-r_{(2)}^2\bigr)\,d\theta
+=\lambda\,D(T)+O(1).
+\]
+The function $m_{(2)}-m_{(1)}$ is continuous and nonnegative; it is not
+identically zero, since $m_X-m_Y=\langle e+H,X-Y\rangle$ does not vanish on
+an arc when $X\ne Y$. Hence $D(T)>0$. The numerator equals
+$\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
+which gives the limit.
+\end{proof}
+
+The denominator grows like~$\lambda$, not like~$\lambda^2$: the
+functional~$\Fue$ has a finite nonzero limit without multiplying
+by~$\lambda$. The quantity $D(T)$ depends only on the set of the three
+vertices, so the limit is invariant under all permutations of the vertices.
+For the equilateral triangle, $D=3\sqrt3/2$ and the limit is~$1/2$; for the
+triangle $(2\pi/3,\pi/6,\pi/6)$, $D=2\sqrt3$ and the limit
+is~$3/8$.\editnote{These two values of~$D$ are obtained numerically (agreement to $10^{-5}$); closed form of~$D(T)$ to be found.}
+
+\subsection{One denominator per vertex: the functional \texorpdfstring{$\Fe$}{Fe}}
+
+We consider
+\[
+\Fe(T,\lambda)=\sum_X\frac{\mathcal{A}_X(\lambda)}
+{\operatorname{Area}\bigl(C_X(\lambda)\setminus(K_Y(\lambda)\cup K_Z(\lambda))\bigr)} ,
+\]
+with $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$, and
+likewise at $B$ and~$C$ by circular permutation. Let $\Theta_X$ be the set
+of~$\theta$ for which $m_X(e_\theta)$ is the smallest of the three values,
+and
+\[
+D_X(T)=\frac12\int_{\Theta_X}\bigl(m_{(2)}(\theta)-m_X(\theta)\bigr)\,d\theta ,
+\qquad D_A+D_B+D_C=D .
+\]
+
+\begin{proposition}
+If $D_A$, $D_B$ and~$D_C$ are positive, then
+\[
+\lim_{\lambda\to+\infty}\Fe(T,\lambda)
+=\frac{\lvert\sin 2B\rvert}{2D_A}+\frac{\lvert\sin 2C\rvert}{2D_B}+\frac{\lvert\sin 2A\rvert}{2D_C} .
+\]
+This is the case for every acute triangle.
+\end{proposition}
+
+\begin{proof}
+As in the previous proof, the exclusive zone of~$X$ consists, along the
+half-line with direction~$e_\theta$, of the points whose distance lies
+between the second radius and $r_X(e_\theta)$ when $\theta\in\Theta_X$, and
+it is empty otherwise; its area equals $\lambda\,D_X(T)+O(1)$, which gives
+the limit when the three $D_X$ are positive.
+
+The values $m_X(e_\theta)$ are the scalar products of the vertices with the
+point $w=e_\theta+H$, which describes the circle with centre~$H$ and
+radius~$1$. The set of~$w$ for which $\langle w,X\rangle$ is the smallest of
+the three values is an open angular sector with apex~$O$, and the three
+sectors cover the plane up to their boundaries. By Euler's relation, with a
+circumradius equal to~$1$,
+\[
+\lvert OH\rvert^2=1-8\cos A\cos B\cos C .
+\]
+If the triangle is acute, $\lvert OH\rvert<1$: the circle surrounds~$O$,
+meets each of the three sectors along an arc, and the three $D_X$ are
+positive.
+\end{proof}
+
+If the triangle is right or obtuse, $\lvert OH\rvert\ge1$ and the circle no
+longer surrounds~$O$. In all the computed examples, it does not meet the
+interior of the sector of the vertex of the right or obtuse angle, whose
+$D_X$ is then zero.\editnote{To be proved in general: for a right or obtuse triangle, the circle avoids the sector of the vertex of the right or obtuse angle.}
+
+The limit of~$\Fe$ is invariant only under the circular permutations of the
+vertices. For a right or obtuse triangle, the exclusive zone of the vertex
+of the right or obtuse angle is empty at $\lambda=10$, $100$ and~$1000$ in
+all the computed examples, so that $\Fe$ is not defined
+there.\editnote{Numerical observation: $D_X=0$ does not suffice to show that the exclusive zone is empty for every~$\lambda$.} As the angle~$A$ tends to~$\pi/2$,
+$D_A$ tends to~$0$ and the limit tends to infinity.
+
+\subsection{Numerical check}
+
+The tables compare the predicted limits with values computed directly, with
+polygonal ellipses with $20\,000$ sides.
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+triangle & $D(T)$ & limit of $\Fue$ & $\lambda=10$ & $\lambda=100$ & $\lambda=1000$\\\hline
+$(60^\circ,60^\circ,60^\circ)$ & $2.5981$ & $0.5000$ & $0.4353$ & $0.4935$ & $0.4993$\\
+$(75^\circ,60^\circ,45^\circ)$ & $3.0462$ & $0.3884$ & $0.3353$ & $0.3829$ & $0.3878$\\
+$(120^\circ,30^\circ,30^\circ)$ & $3.4641$ & $0.3750$ & $0.3367$ & $0.3712$ & $0.3746$\\
+$(100^\circ,50^\circ,30^\circ)$ & $4.0425$ & $0.2712$ & $0.2350$ & $0.2675$ & $0.2709$\\
+$(90^\circ,60^\circ,30^\circ)$ & $4.0883$ & $0.2118$ & $0.1810$ & $0.2086$ & $0.2115$
+\end{tabular}
+
+\medskip
+\begin{tabular}{lcccccc}
+triangle & $\lvert OH\rvert$ & $D_A$, $D_B$, $D_C$ & limit of $\Fe$ & $\lambda=10$ & $\lambda=100$ & $\lambda=1000$\\\hline
+$(60^\circ,60^\circ,60^\circ)$ & $0$ & $0.866$; $0.866$; $0.866$ & $1.5000$ & $1.3059$ & $1.4803$ & $1.4980$\\
+$(75^\circ,60^\circ,45^\circ)$ & $0.518$ & $0.177$; $0.796$; $2.073$ & $3.1890$ & $2.8189$ & $3.1528$ & $3.1854$\\
+$(80^\circ,60^\circ,40^\circ)$ & $0.684$ & $0.071$; $0.744$; $2.544$ & $6.8313$ & $6.0813$ & $6.7592$ & $6.8241$\\
+$(90^\circ,60^\circ,30^\circ)$ & $1$ & $0$; $0.604$; $3.484$ & --- & --- & --- & ---\\
+$(100^\circ,50^\circ,30^\circ)$ & $1.332$ & $0$; $1.006$; $3.036$ & --- & --- & --- & ---\\
+$(120^\circ,30^\circ,30^\circ)$ & $2$ & $0$; $1.732$; $1.732$ & --- & --- & --- & ---
+\end{tabular}
+\end{center}
+A dash marks a functional that is not defined (empty exclusive zone).
+\editnote{Computation script to be put on GitHub (MFC-docfigures) and cited.}
+\end{indraft}
+
+\printeditnotes
+
+\clearpage
+\tableofcontents
+
+\end{document}

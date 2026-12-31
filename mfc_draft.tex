@@ -1,0 +1,19 @@
+% mfc_draft.tex -- temporary draft marking.
+% Loaded with \input{mfc_draft} after \input{mfc_preamble} (needs changebar
+% and the colour mfgwip defined there). Delete this file and the \input line
+% once no indraft environment is left.
+%
+% Content written but still provisional, especially in its form. Same
+% marking as inprogress (bar and label in the left margin, no room taken on
+% the page), with another colour and a pencil mark. Usage:
+%     \begin{indraft}
+%       ...
+%     \end{indraft}
+\usepackage{pifont}   % \ding{46}: pencil
+\definecolor{mfgdraft}{RGB}{110,70,160}
+\newcommand{\mfgdraftlabel}{Draft}   % label in the margin
+\newenvironment{indraft}{%
+  \reversemarginpar\cbcolor{mfgdraft}\cbstart
+  \marginpar{\raggedleft\hspace{0pt}\scriptsize\bfseries\sffamily\color{mfgdraft}%
+    \ding{46}\\\mfgdraftlabel}%
+}{\cbend\cbcolor{mfgwip}}

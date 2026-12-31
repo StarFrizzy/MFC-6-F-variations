@@ -1,0 +1,394 @@
+% ==========================================================
+% Version française du document 6.
+% La version de référence est mfc_6_f_variations.tex (anglais).
+% ==========================================================
+\documentclass[10pt]{article}
+\input{mfc_preamble}
+\input{mfc_draft}   % temporary: draft marking
+
+% ---------- Adaptations françaises (sans babel) ----------
+\renewcommand{\mfgtitle}{Une famille de fonctionnelles à un paramètre\\
+sur les formes de triangles}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\mfgwiplabel}{Travail en cours}
+\renewcommand{\mfgdraftlabel}{Brouillon}
+
+\mfgsubtitle{Variantes de la fonctionnelle}
+
+% First-level sections start on a new page (this document only)
+\AddToHook{cmd/section/before}{\clearpage}
+
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+\theoremstyle{plain}
+\newtheorem*{lemme}{Lemme}
+
+% Noms des variantes de la fonctionnelle (à changer ici seulement)
+\newcommand{\Fu}{\mathcal{F}^{\cup}}
+\newcommand{\Fe}{\mathcal{F}^{\mathrm{e}}}
+\newcommand{\Fue}{\mathcal{F}^{\cup\mathrm{e}}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\begin{inprogress}
+À rédiger.
+\end{inprogress}
+\end{abstract}
+
+\section{Conventions}
+
+\begin{indraft}
+Les constructions, la fonctionnelle~$\mathcal{F}$ et ses aires radiales
+$\mathcal{A}_X(\lambda)$ sont celles du document~0~; l'hypothèse~(H) et la
+propriété~(P) sont celles du document~4. On prend $O$ pour origine. Pour un
+sommet~$X$, on note $Y$ et~$Z$ les deux autres sommets et
+\[
+C_X(\lambda)=K_X(\lambda)\setminus K_X(1)
+\]
+la couronne en~$X$. La \emph{zone propre} à~$X$ est la partie de cette
+couronne qui n'appartient qu'à elle,
+$C_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$.
+
+Les variantes étudiées ici ne diffèrent de~$\mathcal{F}$ que par le
+dénominateur, selon deux choix indépendants~: un dénominateur par sommet ou
+un dénominateur unique, la couronne entière ou sa seule zone propre.
+\begin{center}
+\begin{tabular}{lcc}
+ & couronne entière & zone propre\\\hline
+un dénominateur par sommet & $\mathcal{F}$ & $\Fe$\\
+un dénominateur unique & $\Fu$ & $\Fue$
+\end{tabular}
+\end{center}
+Pour la construction circulaire, les trois couronnes coïncident~: la
+fonctionnelle~$\Fu$ est égale à~$\mathcal{S}$, et les zones propres sont
+vides, de sorte que $\Fe$ et~$\Fue$ n'y sont pas définies.
+\end{indraft}
+
+\section{Variante à dénominateur unique}
+
+\subsection{Symétrie et disque commun}
+
+\begin{indraft}
+\begin{proposition}
+Pour toute construction vérifiant~(H), chaque forme symbolique $K_X^\infty$
+est symétrique par rapport à~$O$, et il existe $r>0$ tel que
+$O+rD\subset K_A^\infty\cap K_B^\infty\cap K_C^\infty$, où $D$ est le disque
+unité fermé.
+\end{proposition}
+
+\begin{proof}
+On prend $O$ pour origine. Le centre de symétrie $X_0$ de $K_X(\lambda)$ ne
+dépend pas de~$\lambda$ (document~0, section~1), donc $K_X(\lambda)/\lambda$
+est symétrique par rapport à~$X_0/\lambda$. Soit $x\in K_X^\infty$. Comme la
+distance de~$x$ à $K_X(\lambda)/\lambda$ est au plus
+$d_H\bigl(K_X(\lambda)/\lambda,K_X^\infty\bigr)$, qui tend vers~$0$ par~(H),
+il existe des points $x_\lambda\in K_X(\lambda)/\lambda$ qui tendent vers~$x$.
+Leurs symétriques $2X_0/\lambda-x_\lambda$ appartiennent à
+$K_X(\lambda)/\lambda$ et tendent vers~$-x$, donc $-x\in K_X^\infty$, qui est
+fermé. Ainsi $K_X^\infty$ est symétrique par rapport à~$O$.
+
+Par~(H), $K_X^\infty$ a un point intérieur~$p$~: il existe $r_X>0$ tel que
+$p+r_XD\subset K_X^\infty$, donc, par symétrie, $-p+r_XD\subset K_X^\infty$.
+Pour $b\in D$, le point
+$r_Xb=\tfrac12(p+r_Xb)+\tfrac12(-p+r_Xb)$ appartient à $K_X^\infty$ par
+convexité~; donc $r_XD\subset K_X^\infty$. On conclut avec
+$r=\min(r_A,r_B,r_C)$.
+\end{proof}
+\end{indraft}
+
+\subsection{Aire de la réunion des couronnes}
+
+\begin{indraft}
+\begin{proposition}
+Pour toute construction vérifiant~(H), quand $\lambda\to+\infty$,
+\[
+\operatorname{Aire}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)
+=\lambda^2\Bigl(\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)+o(1)\Bigr),
+\]
+la réunion portant sur les trois sommets, et
+$\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)\ge\pi r^2>0$, avec le $r$ de la
+sous-section~2.1.
+\end{proposition}
+
+\begin{proof}
+On prend $O$ pour origine et l'on note $L_X=K_X(\lambda)/\lambda$ et
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$. La démonstration du lemme du document~4, section~1
+établit ceci~: si un convexe compact~$K$ contient $c+rD$ et si $L$ est un
+convexe compact avec $d_H(K,L)\le\varepsilon<r$, alors, avec $t=\varepsilon/r$,
+\[
+c+(1-t)(K-c)\subset L\subset c+(1+t)(K-c).
+\]
+On l'applique avec $c=O$ et $K=K_X^\infty$, qui contient~$rD$
+(sous-section~2.1), pour les trois sommets à la fois. Soit
+$\varepsilon_\lambda=\max_X d_H(L_X,K_X^\infty)$, qui tend vers~$0$ par~(H),
+et $t_\lambda=\varepsilon_\lambda/r$. Pour $\lambda$ assez grand,
+$(1-t_\lambda)K_X^\infty\subset L_X\subset(1+t_\lambda)K_X^\infty$ pour chaque
+sommet~$X$~; le rapport étant le même pour les trois sommets, on obtient
+$(1-t_\lambda)U^\infty\subset\bigcup_X L_X\subset(1+t_\lambda)U^\infty$. Une
+homothétie de rapport~$s$ multipliant les aires par~$s^2$,
+\[
+(1-t_\lambda)^2\operatorname{Aire}(U^\infty)\le\operatorname{Aire}\Bigl(\bigcup_X L_X\Bigr)
+\le(1+t_\lambda)^2\operatorname{Aire}(U^\infty),
+\]
+donc $\operatorname{Aire}\bigl(\bigcup_X L_X\bigr)\to\operatorname{Aire}(U^\infty)$.
+Comme $\bigcup_X K_X(\lambda)$ est l'image de $\bigcup_X L_X$ par l'homothétie
+de centre~$O$ et de rapport~$\lambda$,
+$\operatorname{Aire}\bigl(\bigcup_X K_X(\lambda)\bigr)=\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)$.
+Enfin
+\[
+\bigcup_X K_X(\lambda)\setminus\bigcup_X K_X(1)\subset\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\subset\bigcup_X K_X(\lambda),
+\]
+et $\bigcup_X K_X(1)$ ne dépend pas de~$\lambda$~: les aires des trois
+ensembles diffèrent d'au plus $\operatorname{Aire}\bigl(\bigcup_X K_X(1)\bigr)$,
+ce qui donne le résultat. La minoration vient de $rD\subset U^\infty$.
+\end{proof}
+\end{indraft}
+
+\subsection{La fonctionnelle \texorpdfstring{$\Fu$}{F∪}}
+
+\begin{indraft}
+On considère la fonctionnelle à dénominateur unique
+\[
+\Fu(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Aire}\Bigl(\bigcup_X\bigl(K_X(\lambda)\setminus K_X(1)\bigr)\Bigr)},
+\]
+où les aires radiales sont celles de~$\mathcal{F}$, avec
+$\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$. Au
+dénominateur, une partie du plan commune à plusieurs couronnes n'est comptée
+qu'une fois. Pour la construction circulaire, les trois couronnes coïncident
+et ont pour aire $\pi(\lambda^2-1)$, donc $\Fu=\mathcal{S}$.
+
+\begin{proposition}
+Pour toute construction vérifiant~(H) et tout triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\lambda\,\Fu(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)},
+\qquad
+\frac{\Fu}{\mathcal{S}}\longrightarrow
+\frac{\pi}{\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
+\]
+En particulier, la propriété~(P), avec $\Fu$ à la place
+de~$\mathcal{F}$, est satisfaite avec la constante~$\rho$ si et seulement si
+$\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ pour tout triangle.
+\end{proposition}
+
+\begin{proof}
+Le numérateur vaut $\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$. D'après la
+sous-section~2.2, le dénominateur vaut
+$\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)$, avec
+$U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ et $\operatorname{Aire}(U^\infty)>0$. Donc
+\[
+\lambda\,\Fu=\frac{\lambda(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)}
+{2\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)}
+\longrightarrow\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2\operatorname{Aire}(U^\infty)} .
+\]
+D'après le document~2,
+$\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, qui est
+strictement positif, car les trois sinus ne peuvent pas s'annuler ensemble pour
+un triangle. Donc $\Fu/\mathcal{S}=\lambda\Fu/\lambda\mathcal{S}$
+tend vers $\pi/\operatorname{Aire}(U^\infty)$, et (P) pour~$\Fu$
+signifie que cette limite vaut~$\rho$ pour tout triangle.
+\end{proof}
+\end{indraft}
+
+\section{Zones propres de la construction elliptique}
+
+\begin{indraft}
+Dans toute cette section, la construction est la construction elliptique
+(document~0)~: $K_X(\lambda)$ est l'ellipse pleine de foyers $Y$ et~$Z$ dont
+le bord passe par $X'=\lambda X$. On prend $O$ pour origine, de sorte que
+$\lvert A\rvert=\lvert B\rvert=\lvert C\rvert=1$, et l'on note
+$H=A+B+C$, qui est l'orthocentre du triangle. Pour un vecteur unitaire~$e$,
+on pose
+\[
+m_X(e)=\langle e+H,X\rangle .
+\]
+
+\subsection{Développement du bord}
+
+\begin{lemme}
+Quand $\lambda\to+\infty$, la forme $K_X(\lambda)$ contient~$O$ et, pour
+tout vecteur unitaire~$e$, la demi-droite issue de~$O$ de direction~$e$
+coupe son bord en un seul point, à la distance
+\[
+r_X(e)=\lambda+\tfrac12\bigl(1+\langle e,H\rangle\bigr)-\tfrac12\,m_X(e)+O(1/\lambda),
+\]
+le $O(1/\lambda)$ étant uniforme en~$e$.
+\end{lemme}
+
+\begin{proof}
+On traite $X=A$~; les autres sommets s'en déduisent par permutation
+circulaire. Par définition,
+$K_A(\lambda)=\{P:\lvert P-B\rvert+\lvert P-C\rvert\le\varphi(\lambda)\}$ avec
+$\varphi(\lambda)=\lvert\lambda A-B\rvert+\lvert\lambda A-C\rvert$. Pour
+$r>0$, la fonction $g(r)=\lvert re-B\rvert+\lvert re-C\rvert$ est convexe,
+vaut $2$ en $r=0$ et tend vers $+\infty$~; comme $\varphi(\lambda)>2$ pour
+$\lambda>1$, l'équation $g(r)=\varphi(\lambda)$ a une seule solution
+$r_A(e)>0$, et $O\in K_A(\lambda)$. Pour un vecteur unitaire~$u$,
+$\lvert re-u\rvert=\sqrt{r^2-2r\langle e,u\rangle+1}=r-\langle e,u\rangle+O(1/r)$,
+uniformément en~$e$ et~$u$. Donc
+\[
+g(r)=2r-\langle e,B+C\rangle+O(1/r),\qquad
+\varphi(\lambda)=2\lambda-\langle A,B+C\rangle+O(1/\lambda),
+\]
+et $r_A(e)=\lambda+\tfrac12\langle e-A,B+C\rangle+O(1/\lambda)$. Avec
+$B+C=H-A$ et $\lvert A\rvert=1$,
+$\langle e-A,H-A\rangle=1+\langle e,H\rangle-\langle e+H,A\rangle$, ce qui
+donne la formule.
+\end{proof}
+
+Les trois bords ne diffèrent donc que par le terme borné
+$-\tfrac12\,m_X(e)$~: dans la direction~$e$, la forme la plus étendue est
+celle du sommet qui rend $m_X(e)$ le plus petit. Pour $\lambda$ assez grand,
+chaque $K_X(1)$ est contenu dans $K_Y(\lambda)$, donc la zone propre à~$X$
+est $K_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$. En
+coordonnées polaires, un point $\rho e$ appartient à $K_X(\lambda)$ si et
+seulement si $\rho\le r_X(e)$. On note
+$m_{(1)}(\theta)\le m_{(2)}(\theta)\le m_{(3)}(\theta)$ les trois valeurs
+$m_A$, $m_B$, $m_C$ rangées, pour $e=e_\theta=(\cos\theta,\sin\theta)$.
+
+\subsection{Dénominateur unique~: la fonctionnelle \texorpdfstring{$\Fue$}{F∪e}}
+
+On considère
+\[
+\Fue(T,\lambda)=\frac{\mathcal{A}_A(\lambda)+\mathcal{A}_B(\lambda)+\mathcal{A}_C(\lambda)}
+{\operatorname{Aire}\Bigl(\bigcup_X\bigl(C_X(\lambda)\setminus(K_Y(\lambda)\cup K_Z(\lambda))\bigr)\Bigr)} .
+\]
+
+\begin{proposition}
+Pour tout triangle~$T$,
+\[
+\lim_{\lambda\to+\infty}\Fue(T,\lambda)
+=\frac{\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert}{2D(T)},
+\qquad
+D(T)=\frac12\int_0^{2\pi}\bigl(m_{(2)}(\theta)-m_{(1)}(\theta)\bigr)\,d\theta>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Le long de la demi-droite de direction~$e_\theta$, les points qui
+n'appartiennent qu'à une seule des trois formes sont ceux de distance
+comprise entre le deuxième et le premier des trois rayons $r_X(e_\theta)$.
+D'après le lemme, l'écart entre ces deux rayons vaut
+$\tfrac12\bigl(m_{(2)}-m_{(1)}\bigr)+O(1/\lambda)$, et leur demi-somme
+$\lambda+O(1)$. L'aire du dénominateur vaut donc
+\[
+\frac12\int_0^{2\pi}\bigl(r_{(1)}^2-r_{(2)}^2\bigr)\,d\theta
+=\lambda\,D(T)+O(1).
+\]
+La fonction $m_{(2)}-m_{(1)}$ est continue et positive~; elle n'est pas
+identiquement nulle, car $m_X-m_Y=\langle e+H,X-Y\rangle$ ne s'annule pas sur
+un arc lorsque $X\ne Y$. Donc $D(T)>0$. Le numérateur vaut
+$\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$,
+d'où la limite.
+\end{proof}
+
+Le dénominateur croît comme~$\lambda$, et non comme~$\lambda^2$~: la
+fonctionnelle~$\Fue$ a une limite finie et non nulle sans multiplication
+par~$\lambda$. La quantité $D(T)$ ne dépend que de l'ensemble des trois
+sommets, donc la limite est invariante par toutes les permutations des
+sommets. Pour le triangle équilatéral, $D=3\sqrt3/2$ et la limite vaut~$1/2$~;
+pour le triangle $(2\pi/3,\pi/6,\pi/6)$, $D=2\sqrt3$ et la limite
+vaut~$3/8$.\editnote{Ces deux valeurs de~$D$ sont obtenues numériquement (accord à $10^{-5}$)~; forme close de~$D(T)$ à chercher.}
+
+\subsection{Un dénominateur par sommet~: la fonctionnelle \texorpdfstring{$\Fe$}{Fe}}
+
+On considère
+\[
+\Fe(T,\lambda)=\sum_X\frac{\mathcal{A}_X(\lambda)}
+{\operatorname{Aire}\bigl(C_X(\lambda)\setminus(K_Y(\lambda)\cup K_Z(\lambda))\bigr)} ,
+\]
+avec $\mathcal{A}_A(\lambda)=\tfrac12(\lambda-1)\lvert\sin 2B\rvert$, et de
+même en $B$ et~$C$ par permutation circulaire. Soit $\Theta_X$ l'ensemble
+des $\theta$ pour lesquels $m_X(e_\theta)$ est la plus petite des trois
+valeurs, et
+\[
+D_X(T)=\frac12\int_{\Theta_X}\bigl(m_{(2)}(\theta)-m_X(\theta)\bigr)\,d\theta ,
+\qquad D_A+D_B+D_C=D .
+\]
+
+\begin{proposition}
+Si $D_A$, $D_B$ et~$D_C$ sont strictement positifs, alors
+\[
+\lim_{\lambda\to+\infty}\Fe(T,\lambda)
+=\frac{\lvert\sin 2B\rvert}{2D_A}+\frac{\lvert\sin 2C\rvert}{2D_B}+\frac{\lvert\sin 2A\rvert}{2D_C} .
+\]
+C'est le cas pour tout triangle acutangle.
+\end{proposition}
+
+\begin{proof}
+Comme dans la démonstration précédente, la zone propre à~$X$ est formée,
+le long de la demi-droite de direction~$e_\theta$, des points de distance
+comprise entre le deuxième rayon et $r_X(e_\theta)$ lorsque $\theta\in\Theta_X$,
+et elle est vide sinon~; son aire vaut $\lambda\,D_X(T)+O(1)$, ce qui donne la
+limite quand les trois $D_X$ sont strictement positifs.
+
+Les valeurs $m_X(e_\theta)$ sont les produits scalaires des sommets avec le
+point $w=e_\theta+H$, qui décrit le cercle de centre~$H$ et de rayon~$1$.
+L'ensemble des~$w$ pour lesquels $\langle w,X\rangle$ est la plus petite des
+trois valeurs est un secteur angulaire ouvert de sommet~$O$, et les trois
+secteurs recouvrent le plan à leurs bords près. D'après la relation d'Euler,
+avec un rayon circonscrit égal à~$1$,
+\[
+\lvert OH\rvert^2=1-8\cos A\cos B\cos C .
+\]
+Si le triangle est acutangle, $\lvert OH\rvert<1$~: le cercle entoure~$O$,
+rencontre chacun des trois secteurs selon un arc, et les trois $D_X$ sont
+strictement positifs.
+\end{proof}
+
+Si le triangle est rectangle ou obtus, $\lvert OH\rvert\ge1$ et le cercle
+n'entoure plus~$O$. Dans tous les exemples calculés, il ne rencontre pas
+l'intérieur du secteur du sommet de l'angle droit ou obtus, dont le~$D_X$
+est alors nul.\editnote{À démontrer en général~: pour un triangle rectangle ou obtus, le cercle évite le secteur du sommet de l'angle droit ou obtus.}
+
+La limite de~$\Fe$ n'est invariante que par les permutations circulaires
+des sommets. Pour un triangle rectangle ou obtus, la zone propre au sommet
+de l'angle droit ou obtus est vide en $\lambda=10$, $100$ et~$1000$ dans tous
+les exemples calculés, de sorte que $\Fe$ n'y est pas
+définie.\editnote{Observation numérique~: le fait que $D_X=0$ ne suffit pas à montrer que la zone propre est vide pour tout~$\lambda$.} Quand l'angle~$A$ tend vers~$\pi/2$, $D_A$ tend
+vers~$0$ et la limite tend vers l'infini.
+
+\subsection{Vérification numérique}
+
+Les tableaux comparent les limites prévues aux valeurs calculées
+directement, avec des ellipses polygonales à $20\,000$ côtés.
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+triangle & $D(T)$ & limite de $\Fue$ & $\lambda=10$ & $\lambda=100$ & $\lambda=1000$\\\hline
+$(60^\circ,60^\circ,60^\circ)$ & $2{,}5981$ & $0{,}5000$ & $0{,}4353$ & $0{,}4935$ & $0{,}4993$\\
+$(75^\circ,60^\circ,45^\circ)$ & $3{,}0462$ & $0{,}3884$ & $0{,}3353$ & $0{,}3829$ & $0{,}3878$\\
+$(120^\circ,30^\circ,30^\circ)$ & $3{,}4641$ & $0{,}3750$ & $0{,}3367$ & $0{,}3712$ & $0{,}3746$\\
+$(100^\circ,50^\circ,30^\circ)$ & $4{,}0425$ & $0{,}2712$ & $0{,}2350$ & $0{,}2675$ & $0{,}2709$\\
+$(90^\circ,60^\circ,30^\circ)$ & $4{,}0883$ & $0{,}2118$ & $0{,}1810$ & $0{,}2086$ & $0{,}2115$
+\end{tabular}
+
+\medskip
+\begin{tabular}{lcccccc}
+triangle & $\lvert OH\rvert$ & $D_A$, $D_B$, $D_C$ & limite de $\Fe$ & $\lambda=10$ & $\lambda=100$ & $\lambda=1000$\\\hline
+$(60^\circ,60^\circ,60^\circ)$ & $0$ & $0{,}866$~; $0{,}866$~; $0{,}866$ & $1{,}5000$ & $1{,}3059$ & $1{,}4803$ & $1{,}4980$\\
+$(75^\circ,60^\circ,45^\circ)$ & $0{,}518$ & $0{,}177$~; $0{,}796$~; $2{,}073$ & $3{,}1890$ & $2{,}8189$ & $3{,}1528$ & $3{,}1854$\\
+$(80^\circ,60^\circ,40^\circ)$ & $0{,}684$ & $0{,}071$~; $0{,}744$~; $2{,}544$ & $6{,}8313$ & $6{,}0813$ & $6{,}7592$ & $6{,}8241$\\
+$(90^\circ,60^\circ,30^\circ)$ & $1$ & $0$~; $0{,}604$~; $3{,}484$ & --- & --- & --- & ---\\
+$(100^\circ,50^\circ,30^\circ)$ & $1{,}332$ & $0$~; $1{,}006$~; $3{,}036$ & --- & --- & --- & ---\\
+$(120^\circ,30^\circ,30^\circ)$ & $2$ & $0$~; $1{,}732$~; $1{,}732$ & --- & --- & --- & ---
+\end{tabular}
+\end{center}
+Un tiret signale une fonctionnelle non définie (zone propre vide).
+\editnote{Script de calcul à déposer sur GitHub (MFC-docfigures) et à citer.}
+\end{indraft}
+
+\printeditnotes
+
+\clearpage
+\tableofcontents
+
+\end{document}
