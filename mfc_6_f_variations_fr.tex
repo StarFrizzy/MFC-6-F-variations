@@ -52,26 +52,33 @@ sommet~$X$, on note $Y$ et~$Z$ les deux autres sommets et
 \[
 C_X(\lambda)=K_X(\lambda)\setminus K_X(1)
 \]
-la couronne en~$X$. La \emph{zone propre} à~$X$ est la partie de cette
+la couronne en~$X$. La \emph{zone exclusive} de~$X$ est la partie de cette
 couronne qui n'appartient qu'à elle,
 $C_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$.
 
 Les variantes étudiées ici ne diffèrent de~$\mathcal{F}$ que par le
 dénominateur, selon deux choix indépendants~: un dénominateur par sommet ou
-un dénominateur unique, la couronne entière ou sa seule zone propre.
+un dénominateur unique, la couronne entière ou sa seule zone exclusive.
 \begin{center}
 \begin{tabular}{lcc}
- & couronne entière & zone propre\\\hline
+ & couronne entière & zone exclusive\\\hline
 un dénominateur par sommet & $\mathcal{F}$ & $\Fe$\\
 un dénominateur unique & $\Fu$ & $\Fue$
 \end{tabular}
 \end{center}
 Pour la construction circulaire, les trois couronnes coïncident~: la
-fonctionnelle~$\Fu$ est égale à~$\mathcal{S}$, et les zones propres sont
+fonctionnelle~$\Fu$ est égale à~$\mathcal{S}$, et les zones exclusives sont
 vides, de sorte que $\Fe$ et~$\Fue$ n'y sont pas définies.
 \end{indraft}
 
-\section{Variante à dénominateur unique}
+\section{Zones non exclusives}
+
+\subsection{La fonctionnelle \texorpdfstring{$\mathcal{F}$}{F}}
+
+\begin{indraft}
+La fonctionnelle~$\mathcal{F}$ du document~0 a un dénominateur par sommet, la
+couronne entière~; ses résultats asymptotiques sont ceux du document~5.
+\end{indraft}
 
 \subsection{Symétrie et disque commun}
 
@@ -114,7 +121,7 @@ Pour toute construction vérifiant~(H), quand $\lambda\to+\infty$,
 \]
 la réunion portant sur les trois sommets, et
 $\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)\ge\pi r^2>0$, avec le $r$ de la
-sous-section~2.1.
+sous-section~2.2.
 \end{proposition}
 
 \begin{proof}
@@ -126,7 +133,7 @@ convexe compact avec $d_H(K,L)\le\varepsilon<r$, alors, avec $t=\varepsilon/r$,
 c+(1-t)(K-c)\subset L\subset c+(1+t)(K-c).
 \]
 On l'applique avec $c=O$ et $K=K_X^\infty$, qui contient~$rD$
-(sous-section~2.1), pour les trois sommets à la fois. Soit
+(sous-section~2.2), pour les trois sommets à la fois. Soit
 $\varepsilon_\lambda=\max_X d_H(L_X,K_X^\infty)$, qui tend vers~$0$ par~(H),
 et $t_\lambda=\varepsilon_\lambda/r$. Pour $\lambda$ assez grand,
 $(1-t_\lambda)K_X^\infty\subset L_X\subset(1+t_\lambda)K_X^\infty$ pour chaque
@@ -181,7 +188,7 @@ $\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ pour to
 
 \begin{proof}
 Le numérateur vaut $\tfrac12(\lambda-1)\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$. D'après la
-sous-section~2.2, le dénominateur vaut
+sous-section~2.3, le dénominateur vaut
 $\lambda^2\bigl(\operatorname{Aire}(U^\infty)+o(1)\bigr)$, avec
 $U^\infty=K_A^\infty\cup K_B^\infty\cup K_C^\infty$ et $\operatorname{Aire}(U^\infty)>0$. Donc
 \[
@@ -198,7 +205,7 @@ signifie que cette limite vaut~$\rho$ pour tout triangle.
 \end{proof}
 \end{indraft}
 
-\section{Zones propres de la construction elliptique}
+\section{Zones exclusives}
 
 \begin{indraft}
 Dans toute cette section, la construction est la construction elliptique
@@ -247,7 +254,7 @@ donne la formule.
 Les trois bords ne diffèrent donc que par le terme borné
 $-\tfrac12\,m_X(e)$~: dans la direction~$e$, la forme la plus étendue est
 celle du sommet qui rend $m_X(e)$ le plus petit. Pour $\lambda$ assez grand,
-chaque $K_X(1)$ est contenu dans $K_Y(\lambda)$, donc la zone propre à~$X$
+chaque $K_X(1)$ est contenu dans $K_Y(\lambda)$, donc la zone exclusive de~$X$
 est $K_X(\lambda)\setminus\bigl(K_Y(\lambda)\cup K_Z(\lambda)\bigr)$. En
 coordonnées polaires, un point $\rho e$ appartient à $K_X(\lambda)$ si et
 seulement si $\rho\le r_X(e)$. On note
@@ -324,7 +331,7 @@ C'est le cas pour tout triangle acutangle.
 \end{proposition}
 
 \begin{proof}
-Comme dans la démonstration précédente, la zone propre à~$X$ est formée,
+Comme dans la démonstration précédente, la zone exclusive de~$X$ est formée,
 le long de la demi-droite de direction~$e_\theta$, des points de distance
 comprise entre le deuxième rayon et $r_X(e_\theta)$ lorsque $\theta\in\Theta_X$,
 et elle est vide sinon~; son aire vaut $\lambda\,D_X(T)+O(1)$, ce qui donne la
@@ -350,10 +357,10 @@ l'intérieur du secteur du sommet de l'angle droit ou obtus, dont le~$D_X$
 est alors nul.\editnote{À démontrer en général~: pour un triangle rectangle ou obtus, le cercle évite le secteur du sommet de l'angle droit ou obtus.}
 
 La limite de~$\Fe$ n'est invariante que par les permutations circulaires
-des sommets. Pour un triangle rectangle ou obtus, la zone propre au sommet
+des sommets. Pour un triangle rectangle ou obtus, la zone exclusive du sommet
 de l'angle droit ou obtus est vide en $\lambda=10$, $100$ et~$1000$ dans tous
 les exemples calculés, de sorte que $\Fe$ n'y est pas
-définie.\editnote{Observation numérique~: le fait que $D_X=0$ ne suffit pas à montrer que la zone propre est vide pour tout~$\lambda$.} Quand l'angle~$A$ tend vers~$\pi/2$, $D_A$ tend
+définie.\editnote{Observation numérique~: le fait que $D_X=0$ ne suffit pas à montrer que la zone exclusive est vide pour tout~$\lambda$.} Quand l'angle~$A$ tend vers~$\pi/2$, $D_A$ tend
 vers~$0$ et la limite tend vers l'infini.
 
 \subsection{Vérification numérique}
@@ -382,7 +389,7 @@ $(100^\circ,50^\circ,30^\circ)$ & $1{,}332$ & $0$~; $1{,}006$~; $3{,}036$ & --- 
 $(120^\circ,30^\circ,30^\circ)$ & $2$ & $0$~; $1{,}732$~; $1{,}732$ & --- & --- & --- & ---
 \end{tabular}
 \end{center}
-Un tiret signale une fonctionnelle non définie (zone propre vide).
+Un tiret signale une fonctionnelle non définie (zone exclusive vide).
 \editnote{Script de calcul à déposer sur GitHub (MFC-docfigures) et à citer.}
 \end{indraft}
 
