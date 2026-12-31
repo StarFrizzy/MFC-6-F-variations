@@ -127,3 +127,36 @@ on Triangle Shapes}
 \setcounter{tocdepth}{4}
 % PDF bookmarks: stop at \subsubsection (paragraph titles stay in the table of contents)
 \hypersetup{bookmarksdepth=3}
+
+% ---------- Back-links from the references to each citation ----------
+% Each \cite leaves an invisible anchor; each entry of the references ends
+% with "↩" and one link per citation (the page number), which leads back to
+% the exact place of the citation. Needs two compilations.
+\makeatletter
+\newcounter{mfccite}
+\newcommand{\mfc@back}[3]{% #1 key, #2 citation number, #3 page (read from the .aux file)
+  \@ifundefined{mfc@bl@#1}{\global\@namedef{mfc@bl@#1}{}}%
+    {\expandafter\g@addto@macro\csname mfc@bl@#1\endcsname{, }}%
+  \expandafter\g@addto@macro\csname mfc@bl@#1\endcsname{\hyperlink{mfccite.#2}{#3}}}
+\NewCommandCopy\mfc@cite@orig\cite
+\DeclareRobustCommand{\cite}{\@ifnextchar[{\mfc@cite@opt}{\mfc@cite@opt[]}}
+\def\mfc@cite@opt[#1]#2{%
+  \stepcounter{mfccite}%
+  \Hy@raisedlink{\hypertarget{mfccite.\arabic{mfccite}}{}}%
+  \@for\mfc@k:=#2\do{%
+    \edef\mfc@k{\expandafter\@firstofone\mfc@k\@empty}%
+    \edef\mfc@w{\noexpand\protected@write\noexpand\@auxout{}%
+      {\string\mfc@back{\mfc@k}{\arabic{mfccite}}{\noexpand\thepage}}}%
+    \mfc@w}%
+  \ifx\relax#1\relax\mfc@cite@orig{#2}\else\mfc@cite@orig[#1]{#2}\fi}
+\def\mfc@pending{}
+\NewCommandCopy\mfc@bibitem@orig\bibitem
+\renewcommand{\bibitem}{\mfc@pending\@ifnextchar[\mfc@bibitem@opt\mfc@bibitem@noopt}
+\def\mfc@bibitem@noopt#1{\mfc@setpending{#1}\mfc@bibitem@orig{#1}}
+\def\mfc@bibitem@opt[#1]#2{\mfc@setpending{#2}\mfc@bibitem@orig[#1]{#2}}
+\def\mfc@setpending#1{\gdef\mfc@pending{\mfc@printback{#1}\gdef\mfc@pending{}}}
+\def\mfc@printback#1{\@ifundefined{mfc@bl@#1}{}%
+  {\unskip\nobreak\ \mbox{$\hookleftarrow$}\,\csname mfc@bl@#1\endcsname}}
+\AddToHook{env/thebibliography/begin}{\gdef\mfc@pending{}}
+\AddToHook{env/thebibliography/end}{\mfc@pending}
+\makeatother
