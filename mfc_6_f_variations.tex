@@ -10,6 +10,8 @@
 \newcommand{\Fe}{\mathcal{F}^{\mathrm{e}}}
 \newcommand{\Fue}{\mathcal{F}^{\cup\mathrm{e}}}
 
+\newtheorem*{caractheorem}{Characterization theorem}
+
 \begin{document}
 
 \maketitle
@@ -29,7 +31,7 @@ Rest to be written.
 \begin{indraft}
 This document builds on the results of Document~4~\cite{mfc4}, in particular
 on the characterization theorem of its Section~2 (\emph{Characterization}), of
-which we give a version for the variations of~$\mathcal{F}$. We take $O$ as the origin. For a
+which we give a version for the variation~$\Fu$ (Subsection~2.4). We take $O$ as the origin. For a
 vertex~$X$, we write $Y$ and~$Z$ for the two other vertices and
 \[
 C_X(\lambda)=K_X(\lambda)\setminus K_X(1)
@@ -162,9 +164,6 @@ For every construction satisfying~(H) and every triangle~$T$,
 \frac{\Fu}{\mathcal{S}}\longrightarrow
 \frac{\pi}{\operatorname{Area}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
 \]
-In particular, property~(P), with $\Fu$ in place of~$\mathcal{F}$,
-holds with the constant~$\rho$ if and only if
-$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ for every triangle.
 \end{proposition}
 
 \begin{proof}
@@ -181,8 +180,21 @@ By Document~2,
 $\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, which is
 positive, since the three sines cannot vanish together for a triangle. Hence
 $\Fu/\mathcal{S}=\lambda\Fu/\lambda\mathcal{S}$ tends to
-$\pi/\operatorname{Area}(U^\infty)$, and (P) for~$\Fu$ means that this
-limit equals~$\rho$ for every triangle.
+$\pi/\operatorname{Area}(U^\infty)$.
+\end{proof}
+
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
+\begin{caractheorem}[version for the variation~$\Fu$]
+Property~(P), with $\Fu$ in place of~$\mathcal{F}$,
+holds with the constant~$\rho$ if and only if
+$\operatorname{Area}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ for every triangle.
+\end{caractheorem}
+\end{tcolorbox}
+
+\begin{proof}
+By the previous proposition, $\Fu/\mathcal{S}$ tends to
+$\pi/\operatorname{Area}(U^\infty)$, and (P) for~$\Fu$ means that this limit
+equals~$\rho$ for every triangle.
 \end{proof}
 \end{indraft}
 

@@ -24,6 +24,7 @@ sur les formes de triangles}
 \newtheorem*{remarque}{Remarque}
 \theoremstyle{plain}
 \newtheorem*{lemme}{Lemme}
+\newtheorem*{caractheorem}{Théorème de caractérisation}
 
 % Noms des variantes de la fonctionnelle (à changer ici seulement)
 \newcommand{\Fu}{\mathcal{F}^{\cup}}
@@ -49,7 +50,7 @@ Suite à rédiger.
 \begin{indraft}
 Ce document s'appuie sur les résultats du document~4~\cite{mfc4}, notamment
 sur le théorème de caractérisation de sa section~2 (\emph{Caractérisation}),
-dont nous donnons une version pour les variations de~$\mathcal{F}$. On prend $O$ pour origine. Pour un
+dont nous donnons une version pour la variation~$\Fu$ (sous-section~2.4). On prend $O$ pour origine. Pour un
 sommet~$X$, on note $Y$ et~$Z$ les deux autres sommets et
 \[
 C_X(\lambda)=K_X(\lambda)\setminus K_X(1)
@@ -183,9 +184,6 @@ Pour toute construction vérifiant~(H) et tout triangle~$T$,
 \frac{\Fu}{\mathcal{S}}\longrightarrow
 \frac{\pi}{\operatorname{Aire}\bigl(K_A^\infty\cup K_B^\infty\cup K_C^\infty\bigr)} .
 \]
-En particulier, la propriété~(P), avec $\Fu$ à la place
-de~$\mathcal{F}$, est satisfaite avec la constante~$\rho$ si et seulement si
-$\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ pour tout triangle.
 \end{proposition}
 
 \begin{proof}
@@ -202,8 +200,21 @@ D'après le document~2,
 $\lambda\,\mathcal{S}\to\frac{1}{2\pi}\bigl(\lvert\sin 2A\rvert+\lvert\sin 2B\rvert+\lvert\sin 2C\rvert\bigr)$, qui est
 strictement positif, car les trois sinus ne peuvent pas s'annuler ensemble pour
 un triangle. Donc $\Fu/\mathcal{S}=\lambda\Fu/\lambda\mathcal{S}$
-tend vers $\pi/\operatorname{Aire}(U^\infty)$, et (P) pour~$\Fu$
-signifie que cette limite vaut~$\rho$ pour tout triangle.
+tend vers $\pi/\operatorname{Aire}(U^\infty)$.
+\end{proof}
+
+\begin{tcolorbox}[colback=white,colframe=black,boxrule=0.6pt,arc=0pt]
+\begin{caractheorem}[version pour la variation~$\Fu$]
+La propriété~(P), avec $\Fu$ à la place
+de~$\mathcal{F}$, est satisfaite avec la constante~$\rho$ si et seulement si
+$\operatorname{Aire}(K_A^\infty\cup K_B^\infty\cup K_C^\infty)=\pi/\rho$ pour tout triangle.
+\end{caractheorem}
+\end{tcolorbox}
+
+\begin{proof}
+D'après la proposition précédente, $\Fu/\mathcal{S}$ tend vers
+$\pi/\operatorname{Aire}(U^\infty)$, et (P) pour~$\Fu$ signifie que cette limite
+vaut~$\rho$ pour tout triangle.
 \end{proof}
 \end{indraft}
 
